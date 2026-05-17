@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: food-delivery
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/food_delivery_db
+      auto-index-creation: true
+
+app:
+  jwt:
+    secret: change-this-secret-key-to-a-long-random-value-before-production
+    expiration-ms: 86400000
