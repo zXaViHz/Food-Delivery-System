@@ -11,10 +11,16 @@ public final class RestaurantMapper {
     public static RestaurantResponse toResponse(Restaurant restaurant) {
         return RestaurantResponse.builder()
                 .id(restaurant.getId())
+                .ownerId(restaurant.getOwnerId())
                 .name(restaurant.getName())
-                .slug(restaurant.getSlug())
                 .description(restaurant.getDescription())
-                .open(restaurant.isOpen())
+                .address(restaurant.getAddress())
+                .cuisineType(restaurant.getCuisineType())
+                .imageUrl(restaurant.getImageUrl())
+                .rating(restaurant.getRating())
+                .active(restaurant.isActive())
+                .operatingHours(restaurant.getOperatingHours())
+                .menu(restaurant.getMenu())
                 .build();
     }
 }

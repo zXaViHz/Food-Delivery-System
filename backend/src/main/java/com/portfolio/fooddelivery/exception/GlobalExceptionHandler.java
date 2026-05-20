@@ -54,6 +54,11 @@ public class GlobalExceptionHandler {
         return buildError(exception.getMessage(), request.getRequestURI(), HttpStatus.BAD_REQUEST);
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException exception, HttpServletRequest request) {
+        return buildError(exception.getMessage(), request.getRequestURI(), HttpStatus.BAD_REQUEST);
+    }
+
     private ResponseEntity<ErrorResponse> buildError(String message, String path, HttpStatus status) {
         ErrorResponse response = ErrorResponse.builder()
                 .message(message)

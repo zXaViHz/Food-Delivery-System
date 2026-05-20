@@ -1,7 +1,10 @@
 package com.portfolio.fooddelivery.service;
 
-import org.springframework.stereotype.Service;
+import com.portfolio.fooddelivery.dto.response.DashboardAnalyticsDTO;
 
-@Service
-public class DashboardService {
+public interface DashboardService {
+
+    DashboardAnalyticsDTO getOwnerDashboard(String restaurantId, String currentOwnerEmail);
+
+    DashboardAnalyticsDTO getAdminDashboard(String restaurantId);
 }

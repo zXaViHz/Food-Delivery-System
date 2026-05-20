@@ -1,8 +1,6 @@
 package com.portfolio.fooddelivery.model;
 
 import com.portfolio.fooddelivery.model.enums.OrderStatus;
-import com.portfolio.fooddelivery.model.enums.PaymentMethod;
-import com.portfolio.fooddelivery.model.enums.PaymentStatus;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -13,6 +11,8 @@ import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
 
 @Data
 @Builder
@@ -24,20 +24,23 @@ public class Order {
     @Id
     private String id;
 
-    private String orderCode;
     private String customerId;
     private String restaurantId;
+
+    @Builder.Default
+    private List<OrderItem> items = new ArrayList<>();
+
+    private long totalAmount;
+    private String deliveryAddress;
+
+    @Builder.Default
+    private OrderStatus status = OrderStatus.PENDING;
+
     private String driverId;
-    private OrderStatus status;
-    private PaymentMethod paymentMethod;
-    private PaymentStatus paymentStatus;
-    private long grandTotal;
 
     @CreatedDate
     private Instant createdAt;
 
     @LastModifiedDate
     private Instant updatedAt;
-
-    private Instant deliveredAt;
 }

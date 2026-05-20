@@ -13,10 +13,25 @@ const persistAuth = (payload) => {
   if (payload?.accessToken) {
     localStorage.setItem("accessToken", payload.accessToken);
   }
+
+  if (payload?.user) {
+    localStorage.setItem("authUser", JSON.stringify(payload.user));
+  }
 };
 
 const clearPersistedAuth = () => {
   localStorage.removeItem("accessToken");
+  localStorage.removeItem("authUser");
+};
+
+const loadPersistedUser = () => {
+  try {
+    const rawUser = localStorage.getItem("authUser");
+    return rawUser ? JSON.parse(rawUser) : null;
+  } catch {
+    localStorage.removeItem("authUser");
+    return null;
+  }
 };
 
 export const login = createAsyncThunk("auth/login", async (credentials, { rejectWithValue }) => {
@@ -47,7 +62,7 @@ export const logout = createAsyncThunk("auth/logout", async () => {
 });
 
 const initialState = {
-  user: null,
+  user: loadPersistedUser(),
   token: localStorage.getItem("accessToken"),
   isAuthenticated: Boolean(localStorage.getItem("accessToken")),
   loading: false,
@@ -64,6 +79,7 @@ const authSlice = createSlice({
     setCurrentUser: (state, action) => {
       state.user = action.payload;
       state.isAuthenticated = Boolean(state.token);
+      localStorage.setItem("authUser", JSON.stringify(action.payload));
     },
   },
   extraReducers: (builder) => {

@@ -2,11 +2,9 @@ package com.portfolio.fooddelivery.model.enums;
 
 public enum OrderStatus {
     PENDING,
-    CONFIRMED,
+    ACCEPTED,
     PREPARING,
     READY_FOR_PICKUP,
-    ASSIGNED,
-    PICKED_UP,
     DELIVERING,
     DELIVERED,
     CANCELLED

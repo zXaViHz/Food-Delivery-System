@@ -11,9 +11,15 @@ public final class OrderMapper {
     public static OrderResponse toResponse(Order order) {
         return OrderResponse.builder()
                 .id(order.getId())
-                .orderCode(order.getOrderCode())
+                .customerId(order.getCustomerId())
+                .restaurantId(order.getRestaurantId())
+                .items(order.getItems())
+                .totalAmount(order.getTotalAmount())
+                .deliveryAddress(order.getDeliveryAddress())
                 .status(order.getStatus())
-                .grandTotal(order.getGrandTotal())
+                .driverId(order.getDriverId())
+                .createdAt(order.getCreatedAt())
+                .updatedAt(order.getUpdatedAt())
                 .build();
     }
 }
